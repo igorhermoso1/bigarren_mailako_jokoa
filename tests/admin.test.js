@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { anadirEvento, cargarDatos, verificarTodo, crearServidor } = require('../admin.js');
+const { anadirEvento, cargarDatos, verificarTodo, crearServidor, reiniciarGrupo } = require('../admin.js');
 
 // Cada test trabaja sobre una copia de los datos en una carpeta temporal: nunca toca los datos reales.
 const ORIGEN = path.join(__dirname, '..');
@@ -286,4 +286,23 @@ test('enemigo de una pregunta: solo ids del catálogo img/etsaiak; vacío lo qui
   const id = guardarEntidad(raiz, { ...base, valor: { testua: 'Etsaiarekin?', aukerak: ['a', 'b', 'c', 'd'], zuzena: 0, etsaia: 'e001' } }).item.id;
   assert.throws(() => guardarEntidad(raiz, { ...base, valor: { id, etsaia: '../../admin' } }), /Enemigo desconocido/);
   assert.equal(guardarEntidad(raiz, { ...base, valor: { id, etsaia: '' } }).item.etsaia, undefined);
+});
+
+test('reiniciar un grupo: anula sus eventos de esa aventura (públicos y privados) y vuelve a la salida', () => {
+  const Motor = require('../js/motor.js');
+  const estado = () => { const d = cargarDatos(raiz), av = d.aventuras.zerbitzuak;
+    return Motor.calcularEstado('zerbitzuak', av.eventos, d.globales, d.catalogo, av.tablero, d.grupos, d.config).grupos.g6; };
+  const sareak = leerEventos('sareak');
+  anadirEvento(raiz, { aventura: 'zerbitzuak', tipo: 'avance', grupo: 'g6', datos: { hasta: 'z05' }, puntos: 10 });
+  anadirEvento(raiz, { aventura: 'zerbitzuak', tipo: 'nota_grupo', grupo: 'g6', visible_publico: false, datos: { entrega: 'z-e1', nota: 4 } });
+  const inicio = Motor.ordenCasillas(cargarDatos(raiz).aventuras.zerbitzuak.tablero)[0].id;
+  assert.notStrictEqual(estado().posicion, inicio);
+  const { anulados } = reiniciarGrupo(raiz, { aventura: 'zerbitzuak', grupo: 'g6' });
+  assert.ok(anulados >= 2);
+  const g = estado();
+  assert.strictEqual(g.posicion, inicio);
+  assert.strictEqual(g.puntos, 0);
+  assert.deepStrictEqual(leerEventos('sareak'), sareak);         // la otra aventura no se toca
+  assert.ok(verificarTodo(raiz).ok);
+  assert.throws(() => reiniciarGrupo(raiz, { aventura: 'zerbitzuak', grupo: 'g6' }), /nada que reiniciar/);
 });

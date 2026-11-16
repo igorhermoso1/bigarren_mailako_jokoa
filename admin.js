@@ -288,6 +288,24 @@ function anadirEvento(raiz, entrada) {
   return { registro, evento: nuevo };
 }
 
+// Reinicia un grupo en una aventura: anula (append-only) todos sus eventos de esa aventura, públicos y privados.
+// Así vuelve a la salida con 0 puntos y sin objetos; el historial sigue entero y cada anulación se puede ver.
+function reiniciarGrupo(raiz, { aventura, grupo } = {}) {
+  const datos = cargarDatos(raiz);
+  if (!datos.aventuras[aventura]) throw new Error(`Aventura desconocida: ${aventura}`);
+  if (!datos.grupos.grupos.some(g => g.id === grupo)) throw new Error(`Grupo desconocido: ${grupo}`);
+  const motivo = 'Taldearen aurrerapena berrabiarazi da';
+  const pendientes = (lista, registro) => {
+    const anulados = new Set(lista.filter(e => e.tipo === 'anulacion').map(e => e.referencia));
+    return lista.filter(e => e.grupo === grupo && e.aventura === aventura && !['anulacion', 'auditoria'].includes(e.tipo) && !anulados.has(e.id))
+      .map(e => ({ aventura, tipo: 'anulacion', registro, referencia: e.id, datos: { motivo }, visible_publico: false }));  // fuera del egunkaria: lo anulado ya sale tachado
+  };
+  const lote = [...pendientes(datos.aventuras[aventura].eventos, 'aventura'), ...pendientes(datos.privado.eventos, 'privado')];
+  if (!lote.length) throw new Error('Ese grupo no tiene nada que reiniciar en esta aventura');
+  lote.forEach(e => anadirEvento(raiz, e));
+  return { anulados: lote.length };
+}
+
 // ---------- Entidades editables (grupos, miembros, catálogo, entregas, rúbricas) ----------
 // Se guardan en su estado actual, pero cada cambio deja un evento "auditoria" con el antes y el después.
 // No se borra nada: "eliminar" es poner activo: false.
@@ -732,7 +750,7 @@ function crearServidor({ raiz = __dirname, token = crypto.randomBytes(24).toStri
         if (req.method === 'GET' && url.pathname === '/api/git') return enviar(res, 200, await estadoGit(raiz));
         // Un combate solo se guarda por /api/borroka (así también se gastan los objetos usados).
         const eventoNormal = (r, e) => { if (e?.tipo === 'borroka') throw new Error('Los combates se guardan desde la pantalla de combate'); return anadirEvento(r, e); };
-        const POST = { '/api/evento': [eventoNormal, LIMITE_CUERPO], '/api/entidad': [guardarEntidad, LIMITE_CUERPO], '/api/imagen': [guardarFoto, LIMITE_IMAGEN], '/api/mapa': [guardarMapa, LIMITE_IMAGEN], '/api/publicar': [publicar, LIMITE_CUERPO], '/api/sprite': [guardarSprite, LIMITE_IMAGEN], '/api/borroka': [guardarBorroka, LIMITE_CUERPO] };
+        const POST = { '/api/evento': [eventoNormal, LIMITE_CUERPO], '/api/entidad': [guardarEntidad, LIMITE_CUERPO], '/api/imagen': [guardarFoto, LIMITE_IMAGEN], '/api/mapa': [guardarMapa, LIMITE_IMAGEN], '/api/publicar': [publicar, LIMITE_CUERPO], '/api/sprite': [guardarSprite, LIMITE_IMAGEN], '/api/borroka': [guardarBorroka, LIMITE_CUERPO], '/api/reiniciar': [reiniciarGrupo, LIMITE_CUERPO] };
         if (req.method === 'POST' && POST[url.pathname]) {
           if (!String(req.headers['content-type']).startsWith('application/json')) return enviar(res, 415, { error: 'Se espera JSON' });
           const [accion, limite] = POST[url.pathname];
@@ -765,7 +783,7 @@ function crearServidor({ raiz = __dirname, token = crypto.randomBytes(24).toStri
   return { servidor, token };
 }
 
-module.exports = { guardarBorroka, guardarSprite, actualizarMusica, publicar, validarEvento, anadirEvento, guardarEntidad, guardarFoto, guardarMapa, cargarDatos, verificarTodo, crearServidor };
+module.exports = { reiniciarGrupo, guardarBorroka, guardarSprite, actualizarMusica, publicar, validarEvento, anadirEvento, guardarEntidad, guardarFoto, guardarMapa, cargarDatos, verificarTodo, crearServidor };
 
 if (require.main === module) {
   if (process.argv.includes('--verificar')) {

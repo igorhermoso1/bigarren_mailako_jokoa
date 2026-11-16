@@ -152,6 +152,10 @@ Stack: HTML + CSS + JS puro, sin frameworks, sin build y sin dependencias. Códi
 - `img/objetos/NN.png` + `katalogoa.json`: los props de `img/props/props1.png` (fuera de Git) recortados por componentes. En Katalogoa → Objektuak el icono se elige en una rejilla (campo `t: 'irudia'`), sin emojis; vacío = icono por defecto del tipo. Un icono anterior que no esté en la lista sale como opción para no perderlo. En la web se pintan con `image-rendering: pixelated`.
 - Textos: nada de «Zerbitzuak-n»; se escribe «Zerbitzuak abenturan».
 
+## Tarjetas de grupo del panel (16/11)
+- Además de Aurreratu y las acciones rápidas: **↩ Atzeratu** (deja el formulario en «Atzerapena» y el desplegable Helmuga elige la casilla), **⚔ Borroka** (abre `borroka.html` con las preguntas de la casilla donde está el grupo; si no hay kideak o galderak, explica el motivo al pulsar) y **⟲ Hasierara**.
+- `POST /api/reiniciar` {aventura, grupo} (`reiniciarGrupo`): anula todos los eventos del grupo en esa aventura, públicos y privados (notas, borrokak…), con `visible_publico: false` para no llenar el egunkaria. Append-only: no se borra nada. No toca la otra aventura.
+
 ## Tests
 `node --test` (carpeta `tests/`). Los tests usan `tests/datos_prueba/publico` (ficticio), nunca `data/`.
 

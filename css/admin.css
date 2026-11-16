@@ -422,3 +422,5 @@ input[type=checkbox], input[type=radio] { width: 1.1rem; height: 1.1rem; accent-
 /* Grupo sin miembros: atenuado, pero el motivo («Kiderik ez…») se tiene que poder leer */
 .b-taldea:disabled { opacity: .85; filter: grayscale(.6); }
 .b-taldea small { color: #f6e2b8; opacity: 1; }
+/* Borroka sin kideak o sin galderak: se puede pulsar para leer el motivo */
+.tg-acciones [aria-disabled="true"] { opacity: .55; }

@@ -148,13 +148,15 @@
         <div class="tg-acciones"></div>`;
       art.querySelector('.tg-ficha').append(Mapa.crearFicha(g, datos.config));
       const acciones = art.querySelector('.tg-acciones');
-      const boton = (texto, clase, fn) => {
+      const boton = (texto, clase, fn, titulo) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = clase;
         b.textContent = texto;
         b.onclick = fn;
+        if (titulo) { b.title = titulo; b.setAttribute('aria-label', titulo); }
         acciones.append(b);
+        return b;
       };
       if (c?.siguientes.length) {
         boton('▶ Aurreratu', 'boton-pri', () => {
@@ -169,7 +171,18 @@
           enviar();
         });
       }
-      boton('✎', 'boton-sec', () => { rellenar({ grupo: g.id }); form.elements.tipo.focus(); });
+      boton('✎', 'boton-sec', () => { rellenar({ grupo: g.id }); form.elements.tipo.focus(); }, 'Beste gertaera bat');
+      // Atzeratu: el formulario queda en «Atzerapena» y el desplegable Helmuga elige la casilla.
+      if (e.camino.length > 1) boton('↩ Atzeratu', 'boton-sec', () => { rellenar({ tipo: 'retroceso', grupo: g.id }); form.elements.hasta.focus(); }, 'Atzeratu: aukeratu helmuga');
+      // Borroka: con las preguntas de la casilla donde está el grupo; necesita kideak (cada txanda la erantzuten du kide batek).
+      const kideak = (g.miembros || []).filter(m => m.activo !== false).length;
+      const galderak = (datos.privado.galderak[avId]?.[e.posicion] || []).filter(q => q.activo !== false).length;
+      const ezin = !kideak ? 'Taldeak ez du kiderik: gehitu kideak «Taldeak eta fitxak» atalean (txanda bakoitza kide batek erantzuten du).'
+        : !galderak ? `«${nombreCasilla(e.posicion)}» gaiak ez du galderarik: sortu «Borrokak» atalean.` : '';
+      boton('⚔ Borroka', 'boton-sec', () => ezin ? avisar('✖ ' + ezin, 'error')
+        : open(`borroka.html?aventura=${encodeURIComponent(avId)}&casilla=${encodeURIComponent(e.posicion)}&grupo=${encodeURIComponent(g.id)}`, '_blank'),
+        ezin || `Borroka hasi: ${nombreCasilla(e.posicion)} (${galderak} etsai)`).setAttribute('aria-disabled', !!ezin);
+      boton('⟲ Hasierara', 'boton-mal', () => reiniciar(g), 'Berrabiarazi: taldearen aurrerapen osoa ezabatu abentura honetan');
       cont.append(art);
     }
   }
@@ -323,6 +336,22 @@
     try {
       await api('/api/evento', { aventura: avId, ambito: registro === 'global' ? 'global' : 'aventura', registro, tipo: 'anulacion', referencia: id, datos: { motivo } });
       avisar(`✔ #${id} baliogabetuta`);
+      await recargar();
+    } catch (e) {
+      avisar('✖ ' + e.message, 'error');
+    }
+  }
+
+  // Reiniciar un grupo: el servidor anula todos sus eventos de esta aventura (no se borra nada).
+  async function reiniciar(g) {
+    const n = av().eventos.filter(e => e.grupo === g.id && !['anulacion', 'auditoria'].includes(e.tipo)).length;
+    const html = `<p><b>${esc(g.nombre)}</b> hasierara itzuliko da ${esc(nombreAv())} abenturan: 0 puntu, objekturik, egoerarik eta lorpenik gabe.</p>
+      <p>Bere gertaera guztiak (${n} inguru, notak eta borrokak barne) baliogabetuko dira. Ez da ezer ezabatzen: historian marratuta geratzen dira, eta bakoitza bere aldetik ezin da berreskuratu.</p>
+      <p>Beste abentura ez da ukitzen.</p>`;
+    if (!await confirmar('Taldea berrabiarazi?', html, 'Berrabiarazi')) return;
+    try {
+      const r = await api('/api/reiniciar', { aventura: avId, grupo: g.id });
+      avisar(`✔ ${g.nombre} berrabiarazita (${r.anulados} gertaera baliogabetuta)`);
       await recargar();
     } catch (e) {
       avisar('✖ ' + e.message, 'error');
