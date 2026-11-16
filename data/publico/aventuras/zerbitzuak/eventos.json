@@ -146,5 +146,124 @@
     "referencia": null,
     "hash_anterior": "ba309362e44d933bcea9912b1caf1435c57f7ae538efefd1bc614afe4991d9bc",
     "hash": "af6d2d1827b23dcfb243d9e171045bb8d8732232a9eb2850568a1eb0914456ae"
+  },
+  {
+    "id": 9,
+    "fecha": "2026-11-16T13:09:01.148Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "anulacion",
+    "datos": {
+      "motivo": "Taldearen aurrerapena berrabiarazi da"
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": 1,
+    "hash_anterior": "af6d2d1827b23dcfb243d9e171045bb8d8732232a9eb2850568a1eb0914456ae",
+    "hash": "a10ac595f57e0d7432f3840b4351ec2a82ebbc1d18c979922aa6fa5a36bc7204"
+  },
+  {
+    "id": 10,
+    "fecha": "2026-11-16T13:09:01.151Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "anulacion",
+    "datos": {
+      "motivo": "Taldearen aurrerapena berrabiarazi da"
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": 2,
+    "hash_anterior": "a10ac595f57e0d7432f3840b4351ec2a82ebbc1d18c979922aa6fa5a36bc7204",
+    "hash": "bd75bd458a016bed9482548ee27cecf5394c84118404887725bdbe3a902b9cd0"
+  },
+  {
+    "id": 11,
+    "fecha": "2026-11-16T13:09:01.153Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "anulacion",
+    "datos": {
+      "motivo": "Taldearen aurrerapena berrabiarazi da"
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": 3,
+    "hash_anterior": "bd75bd458a016bed9482548ee27cecf5394c84118404887725bdbe3a902b9cd0",
+    "hash": "9b43764fb58361c1be728213624c505936af68b654a763106752788978676625"
+  },
+  {
+    "id": 12,
+    "fecha": "2026-11-16T13:09:01.158Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "anulacion",
+    "datos": {
+      "motivo": "Taldearen aurrerapena berrabiarazi da"
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": 4,
+    "hash_anterior": "9b43764fb58361c1be728213624c505936af68b654a763106752788978676625",
+    "hash": "9a485d2dc2f15e1e2035369886e573789e67e0c885bc67058dca02f40b82ab81"
+  },
+  {
+    "id": 13,
+    "fecha": "2026-11-16T13:09:01.161Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "anulacion",
+    "datos": {
+      "motivo": "Taldearen aurrerapena berrabiarazi da"
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": 5,
+    "hash_anterior": "9a485d2dc2f15e1e2035369886e573789e67e0c885bc67058dca02f40b82ab81",
+    "hash": "f4df0f53e218736336219e759b5cef5ffae0ca218eea382b465fa092dd169fc2"
+  },
+  {
+    "id": 14,
+    "fecha": "2026-11-16T13:09:01.164Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "anulacion",
+    "datos": {
+      "motivo": "Taldearen aurrerapena berrabiarazi da"
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": 7,
+    "hash_anterior": "f4df0f53e218736336219e759b5cef5ffae0ca218eea382b465fa092dd169fc2",
+    "hash": "54fe15bcb8b282d76fb689440b1790fdd8d918084722fb437eaaeda289d42bf2"
+  },
+  {
+    "id": 15,
+    "fecha": "2026-11-16T13:09:01.167Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "anulacion",
+    "datos": {
+      "motivo": "Taldearen aurrerapena berrabiarazi da"
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": 8,
+    "hash_anterior": "54fe15bcb8b282d76fb689440b1790fdd8d918084722fb437eaaeda289d42bf2",
+    "hash": "6b95cd2f32c932afacc551dad55fe2db030102860b68c913ba1229e13247bc64"
   }
 ]

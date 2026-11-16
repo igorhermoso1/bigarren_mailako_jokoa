@@ -3059,5 +3059,301 @@
     "referencia": null,
     "hash_anterior": "3f757b0b3db6d55bc532fdffaac43c618aba790aff7f44c858120976036851c2",
     "hash": "f2b102a696938b88267b690642f36c3da5bc50106dff415526c30dcb4cc627bc"
+  },
+  {
+    "id": 75,
+    "fecha": "2026-11-06T12:58:48.689Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "zerbitzuak",
+      "id": "z-c21",
+      "cambio": null,
+      "antes": null,
+      "despues": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": true,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 50,
+        "y": 50
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "f2b102a696938b88267b690642f36c3da5bc50106dff415526c30dcb4cc627bc",
+    "hash": "902a21aea5e9d41eb955bebf5c431c5ce21e96accd3cbca46745199a239a1bde"
+  },
+  {
+    "id": 76,
+    "fecha": "2026-11-06T12:58:57.846Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "zerbitzuak",
+      "id": "z-c21",
+      "cambio": null,
+      "antes": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": true,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 50,
+        "y": 50
+      },
+      "despues": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": false,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 50,
+        "y": 50
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "902a21aea5e9d41eb955bebf5c431c5ce21e96accd3cbca46745199a239a1bde",
+    "hash": "a401e62b791026e1572fab7c6e9dba5e356a4f7f0f635f8974273c2b50fff642"
+  },
+  {
+    "id": 77,
+    "fecha": "2026-11-06T12:59:02.480Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "zerbitzuak",
+      "id": "z-c21",
+      "cambio": null,
+      "antes": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": false,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 50,
+        "y": 50
+      },
+      "despues": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": false,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 50.1,
+        "y": 51.4
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "a401e62b791026e1572fab7c6e9dba5e356a4f7f0f635f8974273c2b50fff642",
+    "hash": "4bae9d7f700a2a960115cb92400ca99963f6eaacbd81964d744d9a80c7e981ee"
+  },
+  {
+    "id": 78,
+    "fecha": "2026-11-06T12:59:03.878Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "zerbitzuak",
+      "id": "z-c21",
+      "cambio": null,
+      "antes": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": false,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 50.1,
+        "y": 51.4
+      },
+      "despues": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": false,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 55,
+        "y": 47.7
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "4bae9d7f700a2a960115cb92400ca99963f6eaacbd81964d744d9a80c7e981ee",
+    "hash": "cd5b986cfd91a0f4b84a2fbdc91c37e0c5248068ab1ffc07d16e19460324ef39"
+  },
+  {
+    "id": 79,
+    "fecha": "2026-11-06T12:59:06.823Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "zerbitzuak",
+      "id": "z-c21",
+      "cambio": null,
+      "antes": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": false,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 55,
+        "y": 47.7
+      },
+      "despues": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": false,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 52.1,
+        "y": 50.6
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "cd5b986cfd91a0f4b84a2fbdc91c37e0c5248068ab1ffc07d16e19460324ef39",
+    "hash": "29180c72d045a3e45bfaedb1f4134742c2bb20d0fbbb4502d40271b1f2b26895"
+  },
+  {
+    "id": 80,
+    "fecha": "2026-11-06T12:59:12.110Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "zerbitzuak",
+      "id": "z-c21",
+      "cambio": null,
+      "antes": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": false,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 52.1,
+        "y": 50.6
+      },
+      "despues": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": true,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 52.1,
+        "y": 50.6
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "29180c72d045a3e45bfaedb1f4134742c2bb20d0fbbb4502d40271b1f2b26895",
+    "hash": "63038d3a080ff6c60d039d1cd65fc42963d4b346d5efbe7d24184254cdf808d3"
+  },
+  {
+    "id": 81,
+    "fecha": "2026-11-06T12:59:22.230Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "zerbitzuak",
+      "id": "z-c21",
+      "cambio": null,
+      "antes": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": true,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 52.1,
+        "y": 50.6
+      },
+      "despues": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": true,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 54.3,
+        "y": 49.1
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "63038d3a080ff6c60d039d1cd65fc42963d4b346d5efbe7d24184254cdf808d3",
+    "hash": "b215af21c09e9395fb615b9a4519973775cc8247b058e4493327996029e15c45"
+  },
+  {
+    "id": 82,
+    "fecha": "2026-11-06T12:59:26.355Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "zerbitzuak",
+      "id": "z-c21",
+      "cambio": null,
+      "antes": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": true,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 54.3,
+        "y": 49.1
+      },
+      "despues": {
+        "id": "z-c21",
+        "siguientes": [],
+        "activo": false,
+        "nombre": "Lauki berria",
+        "tipo": "normal",
+        "x": 54.3,
+        "y": 49.1
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "b215af21c09e9395fb615b9a4519973775cc8247b058e4493327996029e15c45",
+    "hash": "e60e466ef36171b5f9e91814b2332cf84031dee633c587d8185182c05f48f2ee"
   }
 ]
