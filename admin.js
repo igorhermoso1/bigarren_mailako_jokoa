@@ -672,12 +672,15 @@ function git(raiz, args) {
 // Se rehace al arrancar el panel y al publicar, así basta con meter o quitar archivos en la carpeta.
 const EXT_AUDIO = /\.(mp3|ogg|oga|m4a|aac|wav|opus|flac)$/i;
 function actualizarMusica(raiz) {
-  const dir = path.join(raiz, 'music');
-  if (!fs.existsSync(dir)) return [];
-  const lista = fs.readdirSync(dir).filter(f => EXT_AUDIO.test(f) && !f.startsWith('.')).sort((a, b) => a.localeCompare(b));
-  const archivo = path.join(dir, 'zerrenda.json');
-  if (JSON.stringify(leer(archivo, null)) !== JSON.stringify(lista)) escribirAtomico(archivo, lista);
-  return lista;
+  const zerrenda = dir => {
+    if (!fs.existsSync(dir)) return [];
+    const lista = fs.readdirSync(dir).filter(f => EXT_AUDIO.test(f) && !f.startsWith('.')).sort((a, b) => a.localeCompare(b));
+    const archivo = path.join(dir, 'zerrenda.json');
+    if (JSON.stringify(leer(archivo, null)) !== JSON.stringify(lista)) escribirAtomico(archivo, lista);
+    return lista;
+  };
+  zerrenda(path.join(raiz, 'music', 'konbatea'));   // temas de los combates (borroka.html)
+  return zerrenda(path.join(raiz, 'music'));
 }
 
 // Cuántos archivos de datos han cambiado y cuántos commits faltan por subir (sin conectarse a GitHub).

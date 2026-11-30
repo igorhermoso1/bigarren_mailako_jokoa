@@ -55,7 +55,8 @@
     grupos: [{ k: 'nombre', e: 'Izena' }, { k: 'lema', e: 'Leloa' }, { k: 'color', e: 'Kolorea', t: 'color' }],
     miembros: () => [
       { k: 'alias', e: 'Ezizena (publikoa)' },
-      { k: 'clase', e: 'Klasea', t: 'select', o: () => [['', '—'], ...(A.datos.config.clases || []).map(c => [c.nombre, `${c.icono} ${c.nombre}`])] },
+      // Klasea (RPG-ko klasea, kidearen fitxan ikusten da) solo si hay clases definidas en config.clases.
+      ...(A.datos.config.clases?.length ? [{ k: 'clase', e: 'Klasea', t: 'select', o: () => [['', '—'], ...A.datos.config.clases.map(c => [c.nombre, `${c.icono} ${c.nombre}`])] }] : []),
       ...A.datos.config.aventuras.map(a => ({ k: `cometido.${a.id}`, e: `Zeregina (${a.nombre})` })),
     ],
   };

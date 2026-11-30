@@ -156,6 +156,13 @@ Stack: HTML + CSS + JS puro, sin frameworks, sin build y sin dependencias. Códi
 - Además de Aurreratu y las acciones rápidas: **↩ Atzeratu** (deja el formulario en «Atzerapena» y el desplegable Helmuga elige la casilla), **⚔ Borroka** (abre `borroka.html` con las preguntas de la casilla donde está el grupo; si no hay kideak o galderak, explica el motivo al pulsar) y **⟲ Hasierara**.
 - `POST /api/reiniciar` {aventura, grupo} (`reiniciarGrupo`): anula todos los eventos del grupo en esa aventura, públicos y privados (notas, borrokak…), con `visible_publico: false` para no llenar el egunkaria. Append-only: no se borra nada. No toca la otra aventura.
 
+## Combate renovado (30/11)
+- `borroka.html`: pantalla «Hasi borroka!» con los 3 pasos (el clic deja sonar la música), fondo ilustrado al azar de `img/fondos/*.webp` (las casillas número 15, 17 y 18 usan siempre `fondoArenaParaSLot_17_15_18`; los PNG originales, fuera de Git), panel **Txanda** fijo arriba (retrato, nombre y «Sakatu etsai bat»), barra de vida + corazones, HUD de cristal con etsaiak y taldea pulsables, retícula y «⚔ Eraso!» al pasar sobre un enemigo, columna de luz bajo quien tiene el turno y ventana de pregunta con «VS» y retratos.
+- **Clics**: `.etsaiak` y `.taldea-lerroa` llevan `pointer-events: none` (antes la capa del grupo tapaba a los enemigos) y los personajes se anclan por los pies (`translate(-50%, -100%)`); las animaciones de ataque usan la propiedad `translate`, nunca `transform`.
+- **Música**: `music/konbatea/` con su `zerrenda.json` (lo escribe `actualizarMusica`). `musika.js` lee la carpeta de `#musika[data-karpeta]` y guarda encendido/apagado en `musika-konbatea`; arranca con el evento `borroka-hasi`. Efectos de sonido sintetizados con Web Audio (`soinua()`), con el volumen de la música y mudos si la música está apagada.
+- Panel: el desplegable **Klasea** solo sale si `config.clases` tiene clases (ahora está vacío).
+- `docs/EMOJIS.md`: lista de los emojis de la interfaz para sustituirlos por iconos.
+
 ## Tests
 `node --test` (carpeta `tests/`). Los tests usan `tests/datos_prueba/publico` (ficticio), nunca `data/`.
 

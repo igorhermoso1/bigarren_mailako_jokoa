@@ -53,9 +53,49 @@
     '<svg viewBox="0 0 100 100"><path d="M30 64 Q24 82 30 94 M42 68 Q40 84 46 96 M58 68 Q60 84 54 96 M70 64 Q76 82 70 94" stroke="var(--e2)" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="50" cy="44" r="30" fill="var(--e1)" stroke="#0008" stroke-width="3"/><circle cx="50" cy="44" r="18" fill="#fff"/><circle cx="54" cy="44" r="9" fill="var(--e2)"/><circle cx="55" cy="44" r="4.5" fill="#111"/><circle cx="58" cy="40" r="2" fill="#fff"/><path d="M24 30 L18 20 M76 30 L82 20 M50 14 L50 4" stroke="var(--e2)" stroke-width="5" stroke-linecap="round"/></svg>',
   ];
   // Puestos en el escenario (en %): enemigos a la izquierda, grupo a la derecha.
-  const PUESTOS_ETSAI = [[16, 40], [32, 32], [12, 62], [30, 56], [22, 80], [40, 46], [42, 72], [8, 28], [6, 82], [38, 20]];
-// Los miembros se reparten en zigzag de arriba abajo, con más separación cuantos menos son.
-  const puestoKide = (i, n) => [i % 2 ? 87 : 75, n === 1 ? 52 : 24 + i * (58 / (n - 1))];
+  // Todos sobre el suelo del fondo (mitad inferior). Los de abajo tapan a los de arriba (z-index = y).
+  const PUESTOS_ETSAI = [[20, 52], [34, 47], [12, 64], [28, 62], [42, 57], [22, 75], [38, 73], [7, 50], [48, 69], [6, 76]];
+  // Los miembros, en diagonal escalonada como en los RPG por turnos.
+  const puestoKide = (i, n) => [n === 1 ? 78 : 70 + (i % 2) * 9 + i * (6 / Math.max(1, n - 1)), n === 1 ? 62 : 46 + i * (29 / (n - 1))];
+
+  // Fondos de combate (img/fondos). Las casillas 15, 17 y 18 tienen el suyo; el resto, uno al azar.
+  const FONDOAK = ['FondoArena1', 'fondoArena2', 'fondoArenaCosta'];
+  const FONDO_BEREZIA = { izena: 'fondoArenaParaSLot_17_15_18', zenbakiak: [15, 17, 18] };
+
+  // ---------- Efectos de sonido sintetizados (Web Audio, sin archivos). Siguen el volumen de la música. ----------
+  let ctx = null;
+  function soinua(mota) {
+    try {
+      ctx ||= new AudioContext();
+      const bol = Number(localStorage.getItem('musika-bolumena') ?? .6);
+      if (localStorage.getItem('musika-konbatea') === 'ez' || bol <= 0) return;
+      const t = ctx.currentTime;
+      const nota = (frec, ini, dur, forma = 'square', vol = .18, hasta) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = forma; o.frequency.setValueAtTime(frec, t + ini);
+        if (hasta) o.frequency.exponentialRampToValueAtTime(hasta, t + ini + dur);
+        g.gain.setValueAtTime(vol * bol, t + ini); g.gain.exponentialRampToValueAtTime(.0001, t + ini + dur);
+        o.connect(g).connect(ctx.destination); o.start(t + ini); o.stop(t + ini + dur + .02);
+      };
+      const ruido = (ini, dur, vol = .3) => {
+        const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+        const src = ctx.createBufferSource(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+        f.type = 'bandpass'; f.frequency.value = 1800; src.buffer = buf; g.gain.value = vol * bol;
+        src.connect(f).connect(g).connect(ctx.destination); src.start(t + ini);
+      };
+      ({
+        kurtsorea: () => nota(880, 0, .05, 'square', .06),
+        aukeratu: () => { nota(660, 0, .06); nota(990, .06, .08); },
+        tajoa: () => { ruido(0, .18, .35); nota(1200, 0, .15, 'sawtooth', .08, 200); },
+        ko: () => { nota(523, 0, .1); nota(784, .08, .1); nota(1046, .16, .2, 'triangle', .2); },
+        kaltea: () => { nota(220, 0, .25, 'sawtooth', .2, 60); ruido(0, .25, .25); },
+        objektua: () => [784, 988, 1175, 1568].forEach((f, i) => nota(f, i * .06, .12, 'triangle', .14)),
+        garaipena: () => [523, 523, 523, 659, 587, 659].forEach((f, i) => nota(f, [0, .14, .28, .42, .7, .84][i], i === 5 ? .7 : .13, 'square', .14)),
+        porrota: () => [392, 370, 349, 262].forEach((f, i) => nota(f, i * .32, .3, 'triangle', .18)),
+      })[mota]?.();
+    } catch { /* sin audio: el combate sigue igual */ }
+  }
 
   // ---------- Arranque ----------
   async function iniciar() {
@@ -79,10 +119,15 @@
     b.bizitza = preguntas.length;
 
     const orden = Motor.ordenCasillas(av.tablero);
+    const zenbakia = orden.findIndex(c => c.id === casilla.id) + 1;
+    const fondoa = FONDO_BEREZIA.zenbakiak.includes(zenbakia) ? FONDO_BEREZIA.izena : FONDOAK[Math.floor(Math.random() * FONDOAK.length)];
+    $('fondoa').style.backgroundImage = `url(img/fondos/${fondoa}.webp)`;
     document.body.dataset.estiloa = casilla.estiloa || 'lehenetsia';
     document.title = `Borroka: ${b.g.nombre} · ${casilla.nombre}`;
     $('b-taldea').textContent = b.g.nombre;
-    $('b-gaia').textContent = `${orden.findIndex(c => c.id === casilla.id) + 1}. ${casilla.nombre}${casilla.lugar ? ' · ' + casilla.lugar : ''}`;
+    $('b-gaia').textContent = `${zenbakia}. ${casilla.nombre}${casilla.lugar && casilla.lugar !== casilla.nombre ? ' · ' + casilla.lugar : ''}`;
+    $('hasi-gaia').textContent = $('b-gaia').textContent;
+    $('hasi-taldea').textContent = `${b.g.nombre} · ${preguntas.length} etsai · ${b.kideak.length} kide`;
     document.querySelector('.b-izenburua .b-ficha').append(Mapa.crearFicha(b.g, d.config));
 
     pintarEtsaiak();
@@ -90,9 +135,18 @@
     pintarBihotzak();
     Fx.iniciar($('eszena'));
     $('b-amaitu').onclick = () => { if (!b.amaituta && confirm('Borroka orain amaitu? Erantzun gabeko galderak ez dira kontatuko.')) amaitu(); };
-    addEventListener('keydown', teclado);
-    mezua(`<b>${esc(b.kideak[0].alias)}</b>-ren txanda. Aukeratu <b>nork</b> erasotzen duen (← →) eta gero <b>etsai</b> bat.`);
-    await sarrera();
+    mezua('Etsaiak agertu dira! Txanda duen kideak etsai bat aukeratu behar du.');
+    pintarTxanda();
+    $('hasi-botoia').focus();
+    $('hasi-botoia').onclick = async () => {
+      $('hasi').classList.add('ixten');
+      document.dispatchEvent(new Event('borroka-hasi'));   // musika.js: empieza la música de combate
+      soinua('aukeratu');
+      setTimeout(() => $('hasi').remove(), 500);
+      await sarrera();
+      addEventListener('keydown', teclado);
+      document.body.classList.add('aukeratzen');
+    };
   }
 
   function fallo(html) {
@@ -113,15 +167,19 @@
       el.style.left = x + '%';
       el.style.top = y + '%';
       el.style.setProperty('--n', e.i);
-      el.setAttribute('aria-label', `${e.i + 1}. etsaia`);
+      el.style.zIndex = y;
+      el.setAttribute('aria-label', `${e.i + 1}. etsaia: eraso`);
       const k = b.katalogoa.find(x => x.id === e.q.etsaia);
       const irudia = k ? `<span class="etsai-irudia" style="--n:${k.fotogramak};--w:${k.zabalera};--h:${k.altuera};background-image:url(img/etsaiak/${esc(k.id)}.webp)"></span>`
         : MONSTRUOAK[e.i % MONSTRUOAK.length];
-      el.innerHTML = `<span class="itzala"></span><span class="e-sprite">${irudia}</span><span class="e-zenbakia">${e.i + 1}</span>`;
+      e.irudia = irudia;
+      el.innerHTML = `<span class="itzala"></span><span class="e-erretikula" aria-hidden="true"></span><span class="e-sprite">${irudia}</span><span class="e-zenbakia">${e.i + 1}</span><span class="e-eraso" aria-hidden="true">⚔ Eraso!</span>`;
       el.onclick = () => erasoa(e.i);
+      el.onpointerenter = () => { if (!b.unekoa && !b.lanpetuta && e.egoera === 'bizirik') soinua('kurtsorea'); };
       cont.append(el);
     }
-    $('hud-etsaiak').innerHTML = b.etsaiak.map(e => `<li data-i="${e.i}" class="${e.egoera}"><span>${e.i + 1}. etsaia</span><em>${{ bizirik: '', garaitua: '✔', ihes: '✖' }[e.egoera]}</em></li>`).join('');
+    $('hud-etsaiak').innerHTML = b.etsaiak.map(e => `<li data-i="${e.i}" class="${e.egoera}"><button type="button" class="h-etsaia"><span>${e.i + 1}. etsaia</span><em>⚔</em></button></li>`).join('');
+    $('hud-etsaiak').querySelectorAll('li').forEach(li => { li.querySelector('button').onclick = () => erasoa(Number(li.dataset.i)); });
   }
 
   function spriteKide(m, i) {
@@ -144,28 +202,44 @@
       el.style.top = y + '%';
       el.style.setProperty('--kolorea', b.g.color);
       el.style.setProperty('--n', i);
-      el.setAttribute('aria-label', `${m.alias}${i === b.aktiboa ? ' (txanda)' : ''}`);
-      el.innerHTML = `<span class="itzala"></span><span class="k-sprite">${spriteKide(m, i)}</span><span class="k-izena">${esc(m.alias)}</span><span class="k-kurtsorea" aria-hidden="true">▼</span>`;
+      el.style.zIndex = y;
+      el.setAttribute('aria-label', `${m.alias}${i === b.aktiboa ? ' (txanda)' : ': txanda eman'}`);
+      el.innerHTML = `<span class="itzala"></span><span class="k-argia" aria-hidden="true"></span><span class="k-sprite">${spriteKide(m, i)}</span><span class="k-izena">${esc(m.alias)}</span><span class="k-kurtsorea" aria-hidden="true">▼</span>`;
       el.onclick = () => aukeratuKidea(i);
       cont.append(el);
     });
     const kontatu = (m, z) => b.txandak.filter(t => t.kidea === m.id && t.zuzena === z).length;
     $('hud-taldea').innerHTML = b.kideak.map((m, i) => `<li class="${i === b.aktiboa ? 'aktiboa' : ''}" data-i="${i}">
-      <span class="h-kurtsorea">▶</span><span class="h-izena">${esc(m.alias)}</span>
-      <span class="h-emaitza"><b class="ondo">${kontatu(m, true)}</b> / <b class="gaizki">${kontatu(m, false)}</b></span></li>`).join('');
+      <button type="button" class="h-kidea"><span class="h-kurtsorea">▶</span><span class="h-izena">${esc(m.alias)}</span>
+      <span class="h-emaitza"><b class="ondo">✔ ${kontatu(m, true)}</b> <b class="gaizki">✖ ${kontatu(m, false)}</b></span></button></li>`).join('');
     $('hud-taldea').querySelectorAll('li').forEach(li => li.onclick = () => aukeratuKidea(Number(li.dataset.i)));
   }
 
   function pintarBihotzak(efektua) {
     const max = Math.max(b.bizitza, b.etsaiak.length);
+    $('hp-barra').style.width = Math.max(0, b.bizitza) / max * 100 + '%';
+    $('hp-barra').dataset.maila = b.bizitza / max > .5 ? 'ona' : b.bizitza / max > .25 ? 'erdia' : 'larria';
+    $('hp-zenbakia').textContent = `${Math.max(0, b.bizitza)} / ${max}`;
     $('bihotzak').innerHTML = Array.from({ length: max }, (_, i) => `<span class="bihotza${i < b.bizitza ? '' : ' hutsa'}${efektua === 'galdu' && i === b.bizitza ? ' apurtzen' : ''}${efektua === 'irabazi' && i === b.bizitza - 1 ? ' sortzen' : ''}">♥</span>`).join('');
   }
 
-  function aukeratuKidea(i) {
+  function aukeratuKidea(i, txandaBerria = false) {
     if (b.lanpetuta || b.amaituta || b.unekoa) return;
     b.aktiboa = (i + b.kideak.length) % b.kideak.length;
     pintarTaldea();
-    mezua(`<b>${esc(b.kideak[b.aktiboa].alias)}</b>-ren txanda. Aukeratu etsai bat erasotzeko.`);
+    pintarTxanda(txandaBerria);
+    if (!txandaBerria) soinua('kurtsorea');
+  }
+
+  // Panel de turno: retrato, nombre y la orden de lo que hay que hacer ahora.
+  function pintarTxanda(berria = false) {
+    const m = b.kideak[b.aktiboa];
+    const p = $('txanda');
+    p.querySelector('.t-erretratua').innerHTML = spriteKide(m, b.aktiboa);
+    p.style.setProperty('--kolorea', b.g.color);
+    $('t-izena').textContent = m.alias;
+    $('t-agindua').innerHTML = 'Sakatu <b>etsai bat</b> erasotzeko';
+    if (berria && !reducir()) p.animate([{ transform: 'translateX(-50%) scale(1.25)', filter: 'brightness(2)' }, { transform: 'translateX(-50%) scale(1)', filter: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,1.4,.4,1)' });
   }
 
   // ---------- Entrada al combate ----------
@@ -187,8 +261,13 @@
     const kidea = b.kideak[b.aktiboa];
     b.unekoa = { e, kidea, objektuak: [], kenduak: new Set() };
     document.querySelectorAll('.etsaia').forEach(x => x.classList.toggle('helburua', Number(x.dataset.i) === i));
+    soinua('aukeratu');
+    document.body.classList.remove('aukeratzen');
     $('g-nor').textContent = kidea.alias;
+    $('g-nor-irudia').innerHTML = spriteKide(kidea, b.aktiboa);
     $('g-etsaia').textContent = `${i + 1}. etsaia`;
+    $('g-etsai-irudia').innerHTML = e.irudia;
+    $('g-atzera').hidden = false;
     $('g-testua').textContent = e.q.testua;
     $('g-pista').hidden = true;
     pintarAukerak();
@@ -209,7 +288,7 @@
     const erabilgarriak = b.objektuak.filter(o => b.inventario[o.id] > 0 && !b.unekoa.objektuak.includes(o.id) && (o.borroka !== 'pista' || q.pista));
     $('g-objektuak').innerHTML = erabilgarriak.length
       ? `<span class="o-izenburua">🎒 Objektuak</span>` + erabilgarriak.map(o => `<button type="button" class="objektua" data-o="${esc(o.id)}" title="${esc(EFEKTUAK[o.borroka].azalpena)}">
-          <span class="o-ikonoa">${o.icono && !/[./]/.test(o.icono) ? esc(o.icono) : (ICONO_OBJETO[o.tipo] || '✨')}</span>
+          <span class="o-ikonoa">${!o.icono ? (ICONO_OBJETO[o.tipo] || '✨') : /[./]/.test(o.icono) ? `<img src="${esc(o.icono)}" alt="">` : esc(o.icono)}</span>
           <span class="o-izena">${esc(o.nombre)}<small>${esc(EFEKTUAK[o.borroka].izena)}</small></span>
           <span class="o-kopurua">×${b.inventario[o.id]}</span></button>`).join('')
       : '';
@@ -223,6 +302,8 @@
     if (!o || !u || !(b.inventario[id] > 0)) return;
     u.objektuak.push(id);
     if (o.consumible) b.inventario[id]--;
+    soinua('objektua');
+    $('g-atzera').hidden = true;   // con un objeto ya usado no se puede cambiar de enemigo
     let zuzenaErakutsi = false;
     if (o.borroka === 'erdia') {
       const okerrak = [0, 1, 2, 3].filter(j => j !== q.zuzena && !u.kenduak.has(j)).sort(() => Math.random() - .5);
@@ -274,7 +355,8 @@
     b.lanpetuta = false;
     if (b.bizitza <= 0 || b.etsaiak.every(e => e.egoera !== 'bizirik')) { await espera(700); amaitu(); return; }
     // Pasa la txanda al siguiente miembro, como en los combates por turnos.
-    aukeratuKidea(b.aktiboa + 1);
+    aukeratuKidea(b.aktiboa + 1, true);
+    document.body.classList.add('aukeratzen');
   }
 
   const centro = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
@@ -295,10 +377,12 @@
     const [kx, ky] = centro(kideEl), [ex, ey] = centro(etsaiEl);
     kideEl.classList.add('erasotzen');
     if (!reducir()) {
-      await kideEl.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${(ex - kx) * .78}px, ${(ey - ky) * .78}px)` }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).finished;
+      await kideEl.animate([{ translate: '0 0' }, { translate: `${(ex - kx) * .78}px ${(ey - ky) * .78}px` }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).finished;
     }
     const tajo = document.createElement('span');
     tajo.className = 'b-tajoa';
+    soinua('tajoa');
+    setTimeout(() => soinua('ko'), 180);
     tajo.style.left = ex + 'px';
     tajo.style.top = ey + 'px';
     $('efektuak').append(tajo);
@@ -307,7 +391,7 @@
     popup(etsaiEl, 'KO!', 'kritikoa');
     Fx.estallido(etsaiEl);
     await espera(380);
-    if (!reducir()) kideEl.animate([{ transform: `translate(${(ex - kx) * .78}px, ${(ey - ky) * .78}px)` }, { transform: 'translate(0,0)' }], { duration: 320, easing: 'ease-out', fill: 'forwards' });
+    if (!reducir()) kideEl.animate([{ translate: `${(ex - kx) * .78}px ${(ey - ky) * .78}px` }, { translate: '0 0', scale: '1' }], { duration: 320, easing: 'ease-out', fill: 'forwards' });
     etsaiEl.classList.add('garaitua');
     Fx.llegada(etsaiEl, '#ffd678');
     await espera(800);
@@ -318,16 +402,17 @@
   async function kolpeaJaso(etsaiEl, kideEl) {
     const [kx, ky] = centro(kideEl), [ex, ey] = centro(etsaiEl);
     if (!reducir()) {
-      await etsaiEl.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${(kx - ex) * .7}px, ${(ky - ey) * .7}px) scale(1.15)` }], { duration: 240, easing: 'ease-in', fill: 'forwards' }).finished;
+      await etsaiEl.animate([{ translate: '0 0' }, { translate: `${(kx - ex) * .7}px ${(ky - ey) * .7}px`, scale: '1.15' }], { duration: 240, easing: 'ease-in', fill: 'forwards' }).finished;
       $('eszena').animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-12px,6px)' }, { transform: 'translate(10px,-8px)' }, { transform: 'translate(-6px,4px)' }, { transform: 'translate(0,0)' }], { duration: 380 });
     }
+    soinua('kaltea');
     document.body.classList.add('mina');
     setTimeout(() => document.body.classList.remove('mina'), 450);
     kideEl.classList.add('zauritua');
     popup(kideEl, '−1 ♥', 'kaltea');
     pintarBihotzak('galdu');
     await espera(420);
-    if (!reducir()) await etsaiEl.animate([{ transform: `translate(${(kx - ex) * .7}px, ${(ky - ey) * .7}px) scale(1.15)` }, { transform: 'translate(0,0)' }], { duration: 300, fill: 'forwards' }).finished;
+    if (!reducir()) await etsaiEl.animate([{ translate: `${(kx - ex) * .7}px ${(ky - ey) * .7}px`, scale: '1.15' }, { translate: '0 0', scale: '1' }], { duration: 300, fill: 'forwards' }).finished;
     kideEl.classList.remove('zauritua');
     etsaiEl.classList.add('ihes');
     await espera(700);
@@ -341,6 +426,8 @@
     const emaitza = b.bizitza <= 0 ? 'porrota' : b.txandak.length === N ? 'garaipena' : 'amaitu_gabe';
     const titulua = { garaipena: 'GARAIPENA!', porrota: 'PORROTA', amaitu_gabe: 'AMAITU GABE' }[emaitza];
     document.body.classList.add('amaiera-' + emaitza);
+    document.body.classList.remove('aukeratzen');
+    soinua(emaitza === 'garaipena' ? 'garaipena' : 'porrota');
     const lerroak = b.kideak.map(m => {
       const nire = b.txandak.filter(t => t.kidea === m.id);
       const obj = nire.flatMap(t => t.objektuak || []).map(id => b.objektuak.find(o => o.id === id)?.nombre || id);
@@ -384,17 +471,22 @@
     }
   }
 
+  function atzera() {
+    $('galdera').hidden = true;
+    document.querySelectorAll('.etsaia.helburua').forEach(x => x.classList.remove('helburua'));
+    b.unekoa = null;
+    document.body.classList.add('aukeratzen');
+  }
+  // Clic fuera de la ventana de la pregunta = volver a elegir enemigo (si aún no se ha usado ningún objeto).
+  $('galdera').addEventListener('click', ev => { if (ev.target === $('galdera') && b.unekoa && !b.lanpetuta && !b.unekoa.objektuak.length) atzera(); });
+
   // ---------- Teclado ----------
   function teclado(e) {
     if (b.amaituta) return;
     if (b.unekoa && !b.lanpetuta) {
       const j = { a: 0, b: 1, c: 2, d: 3, 1: 0, 2: 1, 3: 2, 4: 3 }[e.key.toLowerCase()];
       if (j != null && !b.unekoa.kenduak.has(j)) { e.preventDefault(); erantzun(j); }
-      if (e.key === 'Escape' && !b.unekoa.objektuak.length) { // se puede cambiar de enemigo si aún no se ha usado ningún objeto
-        $('galdera').hidden = true;
-        document.querySelectorAll('.etsaia.helburua').forEach(x => x.classList.remove('helburua'));
-        b.unekoa = null;
-      }
+      if (e.key === 'Escape' && !b.unekoa.objektuak.length) atzera(); // se puede cambiar de enemigo si aún no se ha usado ningún objeto
       return;
     }
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') aukeratuKidea(b.aktiboa + 1);
