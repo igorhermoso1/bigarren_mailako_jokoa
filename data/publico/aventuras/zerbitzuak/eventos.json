@@ -265,5 +265,22 @@
     "referencia": 8,
     "hash_anterior": "54fe15bcb8b282d76fb689440b1790fdd8d918084722fb437eaaeda289d42bf2",
     "hash": "6b95cd2f32c932afacc551dad55fe2db030102860b68c913ba1229e13247bc64"
+  },
+  {
+    "id": 16,
+    "fecha": "2026-11-30T12:45:52.756Z",
+    "autor": "profesor",
+    "aventura": "zerbitzuak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "anulacion",
+    "datos": {
+      "motivo": "Taldearen aurrerapena berrabiarazi da"
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": 6,
+    "hash_anterior": "6b95cd2f32c932afacc551dad55fe2db030102860b68c913ba1229e13247bc64",
+    "hash": "202dc18ba9506019b10c886da27aa6980dd3448826f2ca5bd37350260b3053d1"
   }
 ]
