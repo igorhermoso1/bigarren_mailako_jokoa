@@ -3355,5 +3355,124 @@
     "referencia": null,
     "hash_anterior": "b215af21c09e9395fb615b9a4519973775cc8247b058e4493327996029e15c45",
     "hash": "e60e466ef36171b5f9e91814b2332cf84031dee633c587d8185182c05f48f2ee"
+  },
+  {
+    "id": 83,
+    "fecha": "2026-11-30T12:41:54.194Z",
+    "autor": "profesor",
+    "aventura": null,
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "miembros",
+      "grupo": "g1",
+      "id": "g1-a1",
+      "cambio": null,
+      "antes": null,
+      "despues": {
+        "id": "g1-a1",
+        "cometido": {},
+        "activo": true,
+        "alias": "Igor"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "e60e466ef36171b5f9e91814b2332cf84031dee633c587d8185182c05f48f2ee",
+    "hash": "66ae9c64491523880ab086ff0767c74edd2e8b34ee204ac0a21422e287cebd71"
+  },
+  {
+    "id": 84,
+    "fecha": "2026-11-30T12:42:03.157Z",
+    "autor": "profesor",
+    "aventura": null,
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "miembros",
+      "grupo": "g1",
+      "id": "g1-a1",
+      "cambio": null,
+      "antes": {
+        "id": "g1-a1",
+        "cometido": {},
+        "activo": true,
+        "alias": "Igor"
+      },
+      "despues": {
+        "id": "g1-a1",
+        "cometido": {},
+        "activo": true,
+        "alias": "Unai"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "66ae9c64491523880ab086ff0767c74edd2e8b34ee204ac0a21422e287cebd71",
+    "hash": "ee017a45ebf1367e3c67eade03d1252a4132e106279538b530f5e50746ae15a4"
+  },
+  {
+    "id": 85,
+    "fecha": "2026-11-30T12:42:18.511Z",
+    "autor": "profesor",
+    "aventura": null,
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "miembros",
+      "grupo": "g1",
+      "id": "g1-a2",
+      "cambio": null,
+      "antes": null,
+      "despues": {
+        "id": "g1-a2",
+        "cometido": {},
+        "activo": true,
+        "alias": "Iogor"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "ee017a45ebf1367e3c67eade03d1252a4132e106279538b530f5e50746ae15a4",
+    "hash": "e8c23352ade5549fea17217ac28232659dae8feac2652ddf2f64289d7f8edd56"
+  },
+  {
+    "id": 86,
+    "fecha": "2026-11-30T12:42:58.787Z",
+    "autor": "profesor",
+    "aventura": null,
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "miembros",
+      "grupo": "g1",
+      "id": "g1-a2",
+      "cambio": null,
+      "antes": {
+        "id": "g1-a2",
+        "cometido": {},
+        "activo": true,
+        "alias": "Iogor"
+      },
+      "despues": {
+        "id": "g1-a2",
+        "cometido": {},
+        "activo": true,
+        "alias": "Iogor",
+        "sprite": "img/sprites/g1-a2-20261130T124258.webp"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "e8c23352ade5549fea17217ac28232659dae8feac2652ddf2f64289d7f8edd56",
+    "hash": "3fa382e1b9ee2bd42f8b2a4ea9dbf5385653074564155690ca579c5ef47dc45a"
   }
 ]

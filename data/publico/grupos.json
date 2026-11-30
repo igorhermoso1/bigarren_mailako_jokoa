@@ -14,7 +14,21 @@
         }
       },
       "activo": true,
-      "miembros": []
+      "miembros": [
+        {
+          "id": "g1-a1",
+          "cometido": {},
+          "activo": true,
+          "alias": "Unai"
+        },
+        {
+          "id": "g1-a2",
+          "cometido": {},
+          "activo": true,
+          "alias": "Iogor",
+          "sprite": "img/sprites/g1-a2-20261130T124258.webp"
+        }
+      ]
     },
     {
       "id": "g2",
