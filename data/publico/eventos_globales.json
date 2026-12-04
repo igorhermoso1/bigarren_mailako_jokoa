@@ -3474,5 +3474,1256 @@
     "referencia": null,
     "hash_anterior": "e8c23352ade5549fea17217ac28232659dae8feac2652ddf2f64289d7f8edd56",
     "hash": "3fa382e1b9ee2bd42f8b2a4ea9dbf5385653074564155690ca579c5ef47dc45a"
+  },
+  {
+    "id": 87,
+    "fecha": "2026-12-04T09:52:51.412Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e1",
+      "cambio": null,
+      "antes": {
+        "id": "s-e1",
+        "nombre": "1. gaia",
+        "fecha_limite": null,
+        "puntos_max": 10
+      },
+      "despues": {
+        "id": "s-e1",
+        "nombre": "Direktorio aktiboa eta DNS",
+        "fecha_limite": null,
+        "puntos_max": 10
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "3fa382e1b9ee2bd42f8b2a4ea9dbf5385653074564155690ca579c5ef47dc45a",
+    "hash": "2f2a2c3842de331ce2a807598f698d7dafbc2b077f9e9f807a089a66b03fecea"
+  },
+  {
+    "id": 88,
+    "fecha": "2026-12-04T09:52:51.418Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s01",
+      "cambio": null,
+      "antes": {
+        "id": "s01",
+        "nombre": "Jadezko Mendiak",
+        "tipo": "inicio",
+        "entrega": "s-e1",
+        "x": 8.37,
+        "y": 23.91,
+        "siguientes": [
+          "s02"
+        ],
+        "lugar": "Jadezko Mendiak",
+        "estiloa": "meatzea"
+      },
+      "despues": {
+        "id": "s01",
+        "nombre": "Direktorio aktiboa eta DNS",
+        "tipo": "inicio",
+        "entrega": "s-e1",
+        "x": 8.37,
+        "y": 23.91,
+        "siguientes": [
+          "s02"
+        ],
+        "lugar": "Jadezko Mendiak",
+        "estiloa": "meatzea",
+        "descripcion": "Windows Server 2016 zerbitzarian domeinu bat sortu: direktorio aktiboa (AD) eta DNS zerbitzua instalatu eta konfiguratu, eta bezeroak domeinura lotu. (3. ariketa)"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "2f2a2c3842de331ce2a807598f698d7dafbc2b077f9e9f807a089a66b03fecea",
+    "hash": "4b3152552e8535c3716778bc08dfddca5400f016bb1964cd5e42c512a496f83d"
+  },
+  {
+    "id": 89,
+    "fecha": "2026-12-04T09:52:51.422Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e2",
+      "cambio": null,
+      "antes": {
+        "id": "s-e2",
+        "nombre": "2. gaia",
+        "fecha_limite": null,
+        "puntos_max": 10
+      },
+      "despues": {
+        "id": "s-e2",
+        "nombre": "DHCP zerbitzua",
+        "fecha_limite": null,
+        "puntos_max": 10
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "4b3152552e8535c3716778bc08dfddca5400f016bb1964cd5e42c512a496f83d",
+    "hash": "62d9beee2e18f7769f00a43e9005227fe4d10036c8eb022095cf9a70cdea65d2"
+  },
+  {
+    "id": 90,
+    "fecha": "2026-12-04T09:52:51.426Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s02",
+      "cambio": null,
+      "antes": {
+        "id": "s02",
+        "nombre": "Kuartzito Hiribildua",
+        "tipo": "normal",
+        "entrega": "s-e2",
+        "x": 12.44,
+        "y": 40.17,
+        "siguientes": [
+          "s03"
+        ],
+        "lugar": "Kuartzito Hiribildua",
+        "estiloa": "hiria"
+      },
+      "despues": {
+        "id": "s02",
+        "nombre": "DHCP zerbitzua",
+        "tipo": "normal",
+        "entrega": "s-e2",
+        "x": 12.44,
+        "y": 40.17,
+        "siguientes": [
+          "s03"
+        ],
+        "lugar": "Kuartzito Hiribildua",
+        "estiloa": "hiria",
+        "descripcion": "Windows Server 2016 zerbitzarian DHCP zerbitzua instalatu eta konfiguratu: bezeroek IP helbidea zerbitzariari eskatzen diote. (5. ariketa)"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "62d9beee2e18f7769f00a43e9005227fe4d10036c8eb022095cf9a70cdea65d2",
+    "hash": "ccb8743b2bd13cc384bcd2d7d88424e1cb6c3c21a353975f8957a1ed51e4dfb2"
+  },
+  {
+    "id": 91,
+    "fecha": "2026-12-04T09:52:51.431Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e3",
+      "cambio": null,
+      "antes": {
+        "id": "s-e3",
+        "nombre": "3. gaia",
+        "fecha_limite": null,
+        "puntos_max": 10
+      },
+      "despues": {
+        "id": "s-e3",
+        "nombre": "SSH zerbitzua",
+        "fecha_limite": null,
+        "puntos_max": 10
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "ccb8743b2bd13cc384bcd2d7d88424e1cb6c3c21a353975f8957a1ed51e4dfb2",
+    "hash": "f27a256477071fa37dee10a8ce253116215824dbfce540abc79021d5cb25926b"
+  },
+  {
+    "id": 92,
+    "fecha": "2026-12-04T09:52:51.436Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s03",
+      "cambio": null,
+      "antes": {
+        "id": "s03",
+        "nombre": "Laguna Leorra",
+        "tipo": "normal",
+        "entrega": "s-e3",
+        "x": 18.24,
+        "y": 52.92,
+        "siguientes": [
+          "s04"
+        ],
+        "lugar": "Laguna Leorra",
+        "estiloa": "basamortua"
+      },
+      "despues": {
+        "id": "s03",
+        "nombre": "SSH zerbitzua",
+        "tipo": "normal",
+        "entrega": "s-e3",
+        "x": 18.24,
+        "y": 52.92,
+        "siguientes": [
+          "s04"
+        ],
+        "lugar": "Laguna Leorra",
+        "estiloa": "basamortua",
+        "descripcion": "Windows zerbitzaria Ubuntutik gobernatu: OpenSSH zerbitzaria martxan jarri eta urrunetik konektatu. (6. ariketa)"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "f27a256477071fa37dee10a8ce253116215824dbfce540abc79021d5cb25926b",
+    "hash": "49bf5ca0ff23ec39e7b31e040f678f85a5259f72721d2d1e78ff5970a5796d19"
+  },
+  {
+    "id": 93,
+    "fecha": "2026-12-04T09:52:51.440Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e4",
+      "cambio": null,
+      "antes": {
+        "id": "s-e4",
+        "nombre": "4. gaia",
+        "fecha_limite": null,
+        "puntos_max": 10
+      },
+      "despues": {
+        "id": "s-e4",
+        "nombre": "VNC zerbitzua",
+        "fecha_limite": null,
+        "puntos_max": 10
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "49bf5ca0ff23ec39e7b31e040f678f85a5259f72721d2d1e78ff5970a5796d19",
+    "hash": "cd58fda4e8f40f2cf27feecd13887959bf9aed3178e552581f870fd5b1109c70"
+  },
+  {
+    "id": 94,
+    "fecha": "2026-12-04T09:52:51.444Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s04",
+      "cambio": null,
+      "antes": {
+        "id": "s04",
+        "nombre": "Zuhaitz Distiratsu Suxurlatzaileak",
+        "tipo": "normal",
+        "entrega": "s-e4",
+        "x": 26.32,
+        "y": 30.82,
+        "siguientes": [
+          "s05"
+        ],
+        "lugar": "Zuhaitz Distiratsu Suxurlatzaileak",
+        "estiloa": "basoa"
+      },
+      "despues": {
+        "id": "s04",
+        "nombre": "VNC zerbitzua",
+        "tipo": "normal",
+        "entrega": "s-e4",
+        "x": 26.32,
+        "y": 30.82,
+        "siguientes": [
+          "s05"
+        ],
+        "lugar": "Zuhaitz Distiratsu Suxurlatzaileak",
+        "estiloa": "basoa",
+        "descripcion": "TightVNC zerbitzaria Windows Server-en konfiguratu eta Windows eta Ubuntu bezeroetatik konektatu. (7. ariketa)"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "cd58fda4e8f40f2cf27feecd13887959bf9aed3178e552581f870fd5b1109c70",
+    "hash": "0b5432e12d479df66800ea3966242eb61b2793e8a5ac94662645ee29513cac0e"
+  },
+  {
+    "id": 95,
+    "fecha": "2026-12-04T09:52:51.448Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e5",
+      "cambio": null,
+      "antes": {
+        "id": "s-e5",
+        "nombre": "5. gaia",
+        "fecha_limite": null,
+        "puntos_max": 10
+      },
+      "despues": {
+        "id": "s-e5",
+        "nombre": "Urruneko saio grafikoak",
+        "fecha_limite": null,
+        "puntos_max": 10
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "0b5432e12d479df66800ea3966242eb61b2793e8a5ac94662645ee29513cac0e",
+    "hash": "9df09c83b40e849eb9c71f5f9aa9ad973312167af9adb273d3ace51e399b6934"
+  },
+  {
+    "id": 96,
+    "fecha": "2026-12-04T09:52:51.452Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s05",
+      "cambio": null,
+      "antes": {
+        "id": "s05",
+        "nombre": "Obsidianazko Basoak",
+        "tipo": "normal",
+        "entrega": "s-e5",
+        "x": 34.21,
+        "y": 45.91,
+        "siguientes": [
+          "s06"
+        ],
+        "lugar": "Obsidianazko Basoak",
+        "estiloa": "sumendia"
+      },
+      "despues": {
+        "id": "s05",
+        "nombre": "Urruneko saio grafikoak",
+        "tipo": "normal",
+        "entrega": "s-e5",
+        "x": 34.21,
+        "y": 45.91,
+        "siguientes": [
+          "s06"
+        ],
+        "lugar": "Obsidianazko Basoak",
+        "estiloa": "sumendia",
+        "descripcion": "Urruneko saioak eta urruneko mahaigaina konfiguratu: AnyDesk, Remmina eta urruneko mahaigaineko konexioa. (8. ariketa)"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "9df09c83b40e849eb9c71f5f9aa9ad973312167af9adb273d3ace51e399b6934",
+    "hash": "b9ff5b9c0a55d10ae8e7387492d1ac048840dd0e69a3dc86941a9e3405f420b6"
+  },
+  {
+    "id": 97,
+    "fecha": "2026-12-04T09:52:51.456Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e6",
+      "cambio": null,
+      "antes": {
+        "id": "s-e6",
+        "nombre": "6. gaia",
+        "fecha_limite": null,
+        "puntos_max": 10
+      },
+      "despues": {
+        "id": "s-e6",
+        "nombre": "Baliabideak sarean partekatu",
+        "fecha_limite": null,
+        "puntos_max": 10
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "b9ff5b9c0a55d10ae8e7387492d1ac048840dd0e69a3dc86941a9e3405f420b6",
+    "hash": "f019c45b8a1e1150fd877cf9124f039697a8f8aaba634ce304c1e164b4252c0a"
+  },
+  {
+    "id": 98,
+    "fecha": "2026-12-04T09:52:51.460Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s06",
+      "cambio": null,
+      "antes": {
+        "id": "s06",
+        "nombre": "Zutabe Zuriak",
+        "tipo": "normal",
+        "entrega": "s-e6",
+        "x": 40.07,
+        "y": 25.82,
+        "siguientes": [
+          "s07"
+        ],
+        "lugar": "Zutabe Zuriak",
+        "estiloa": "hiria"
+      },
+      "despues": {
+        "id": "s06",
+        "nombre": "Baliabideak sarean partekatu",
+        "tipo": "normal",
+        "entrega": "s-e6",
+        "x": 40.07,
+        "y": 25.82,
+        "siguientes": [
+          "s07"
+        ],
+        "lugar": "Zutabe Zuriak",
+        "estiloa": "hiria",
+        "descripcion": "Karpeta partekatuak, baimenak eta erabiltzaile bakoitzaren sare-unitatea. (9. ariketa)"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "f019c45b8a1e1150fd877cf9124f039697a8f8aaba634ce304c1e164b4252c0a",
+    "hash": "7f8f5f95ef5fda0841fac381c0a6e7f2d829cbf8bb6b094e09f67de2035f31cb"
+  },
+  {
+    "id": 99,
+    "fecha": "2026-12-04T09:52:51.465Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e7",
+      "cambio": null,
+      "antes": {
+        "id": "s-e7",
+        "nombre": "7. gaia",
+        "fecha_limite": null,
+        "puntos_max": 10
+      },
+      "despues": {
+        "id": "s-e7",
+        "nombre": "Proxy-cache zerbitzaria",
+        "fecha_limite": null,
+        "puntos_max": 10
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "7f8f5f95ef5fda0841fac381c0a6e7f2d829cbf8bb6b094e09f67de2035f31cb",
+    "hash": "1b6aa855bfb028232e28c81bd67483fd7b35378377bf8a41dbda02e0f2b55666"
+  },
+  {
+    "id": 100,
+    "fecha": "2026-12-04T09:52:51.469Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s07",
+      "cambio": null,
+      "antes": {
+        "id": "s07",
+        "nombre": "Itzal Kutsatuen Harana",
+        "tipo": "normal",
+        "entrega": "s-e7",
+        "x": 40.07,
+        "y": 56.32,
+        "siguientes": [
+          "s08"
+        ],
+        "lugar": "Itzal Kutsatuen Harana",
+        "estiloa": "padura"
+      },
+      "despues": {
+        "id": "s07",
+        "nombre": "Proxy-cache zerbitzaria",
+        "tipo": "normal",
+        "entrega": "s-e7",
+        "x": 40.07,
+        "y": 56.32,
+        "siguientes": [
+          "s08"
+        ],
+        "lugar": "Itzal Kutsatuen Harana",
+        "estiloa": "padura",
+        "descripcion": "Squid proxy-cache zerbitzariarekin Internet atzipena kontrolatu: baimendutako webguneen zerrenda. (11. ariketa)"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "1b6aa855bfb028232e28c81bd67483fd7b35378377bf8a41dbda02e0f2b55666",
+    "hash": "9521322c5a83f9f2bf726b913f233cf5eec74a71bf6b1cdb70037ecbbb99dced"
+  },
+  {
+    "id": 101,
+    "fecha": "2026-12-04T09:52:51.473Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e8",
+      "cambio": null,
+      "antes": {
+        "id": "s-e8",
+        "nombre": "8. gaia",
+        "fecha_limite": null,
+        "puntos_max": 10
+      },
+      "despues": {
+        "id": "s-e8",
+        "nombre": "FTP zerbitzaria",
+        "fecha_limite": null,
+        "puntos_max": 10
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "9521322c5a83f9f2bf726b913f233cf5eec74a71bf6b1cdb70037ecbbb99dced",
+    "hash": "cfafe59259793d12c302c9093e023468c76199d48bb7c521f743b054d8d0607a"
+  },
+  {
+    "id": 102,
+    "fecha": "2026-12-04T09:52:51.478Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s08",
+      "cambio": null,
+      "antes": {
+        "id": "s08",
+        "nombre": "Ipurdi-Argi Lezea",
+        "tipo": "normal",
+        "entrega": "s-e8",
+        "x": 49.52,
+        "y": 77.9,
+        "siguientes": [
+          "s09"
+        ],
+        "lugar": "Ipurdi-Argi Lezea"
+      },
+      "despues": {
+        "id": "s08",
+        "nombre": "FTP zerbitzaria",
+        "tipo": "normal",
+        "entrega": "s-e8",
+        "x": 49.52,
+        "y": 77.9,
+        "siguientes": [
+          "s09"
+        ],
+        "lugar": "Ipurdi-Argi Lezea",
+        "descripcion": "IIS erabiliz FTP zerbitzaria instalatu, gunea sortu eta bi bezerotatik probatu. (12. ariketa)"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "cfafe59259793d12c302c9093e023468c76199d48bb7c521f743b054d8d0607a",
+    "hash": "b9b2e5c8d931d18b66a8b0909f5ce2ddd38e3e7d8969951b6d9f674e56021558"
+  },
+  {
+    "id": 103,
+    "fecha": "2026-12-04T09:52:51.483Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e9",
+      "cambio": null,
+      "antes": {
+        "id": "s-e9",
+        "nombre": "9. gaia",
+        "fecha_limite": null,
+        "puntos_max": 10
+      },
+      "despues": {
+        "id": "s-e9",
+        "nombre": "Web-zerbitzaria (IIS)",
+        "fecha_limite": null,
+        "puntos_max": 10
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "b9b2e5c8d931d18b66a8b0909f5ce2ddd38e3e7d8969951b6d9f674e56021558",
+    "hash": "45726a96423b5a083f777fb217cdf706357fe267567b7572f5dcd85dd85f938c"
+  },
+  {
+    "id": 104,
+    "fecha": "2026-12-04T09:52:51.487Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s09",
+      "cambio": null,
+      "antes": {
+        "id": "s09",
+        "nombre": "Kristal Gorrien Amildegia",
+        "tipo": "normal",
+        "entrega": "s-e9",
+        "x": 52.51,
+        "y": 33.48,
+        "siguientes": [
+          "s10"
+        ],
+        "lugar": "Kristal Gorrien Amildegia",
+        "estiloa": "sumendia"
+      },
+      "despues": {
+        "id": "s09",
+        "nombre": "Web-zerbitzaria (IIS)",
+        "tipo": "normal",
+        "entrega": "s-e9",
+        "x": 52.51,
+        "y": 33.48,
+        "siguientes": [
+          "s10"
+        ],
+        "lugar": "Kristal Gorrien Amildegia",
+        "estiloa": "sumendia",
+        "descripcion": "Webguneak, izenak, orri nagusiak eta direktorio birtualak IISekin. (14. ariketa)"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "45726a96423b5a083f777fb217cdf706357fe267567b7572f5dcd85dd85f938c",
+    "hash": "7484e0c395ec38ec930f896b95bf5c09a43cc7ebb18dd568a77c0cec54e65726"
+  },
+  {
+    "id": 105,
+    "fecha": "2026-12-04T09:52:51.491Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e10",
+      "cambio": null,
+      "antes": {
+        "id": "s-e10",
+        "fecha_limite": null,
+        "puntos_max": 10,
+        "activo": true,
+        "nombre": "10. gaia"
+      },
+      "despues": {
+        "id": "s-e10",
+        "fecha_limite": null,
+        "puntos_max": 10,
+        "activo": true,
+        "nombre": "Moodle"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "7484e0c395ec38ec930f896b95bf5c09a43cc7ebb18dd568a77c0cec54e65726",
+    "hash": "5cc027b193da9235b435eeab6fa1e493dac18bcba1d0da7342dd50cc6c8e7cd1"
+  },
+  {
+    "id": 106,
+    "fecha": "2026-12-04T09:52:51.496Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s10",
+      "cambio": null,
+      "antes": {
+        "id": "s10",
+        "nombre": "Hilerri Isila",
+        "tipo": "normal",
+        "x": 64.11,
+        "y": 45.7,
+        "siguientes": [
+          "s-c11"
+        ],
+        "lugar": "Hilerri Isila",
+        "estiloa": "misterioa",
+        "entrega": "s-e10"
+      },
+      "despues": {
+        "id": "s10",
+        "nombre": "Moodle",
+        "tipo": "normal",
+        "x": 64.11,
+        "y": 45.7,
+        "siguientes": [
+          "s-c11"
+        ],
+        "lugar": "Hilerri Isila",
+        "estiloa": "misterioa",
+        "entrega": "s-e10",
+        "descripcion": "Pila bat muntatu (IIS, PHP eta MySQL) eta Moodle martxan jarri. (15. ariketa)"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "5cc027b193da9235b435eeab6fa1e493dac18bcba1d0da7342dd50cc6c8e7cd1",
+    "hash": "86e693260b0f92984a3a3036f089b04225b9e94d702a3bd2af4a3673a37361e3"
+  },
+  {
+    "id": 107,
+    "fecha": "2026-12-04T09:52:51.500Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e11",
+      "cambio": null,
+      "antes": {
+        "id": "s-e11",
+        "fecha_limite": null,
+        "puntos_max": 10,
+        "activo": true,
+        "nombre": "11. gaia"
+      },
+      "despues": {
+        "id": "s-e11",
+        "fecha_limite": null,
+        "puntos_max": 10,
+        "activo": true,
+        "nombre": "WordPress"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "86e693260b0f92984a3a3036f089b04225b9e94d702a3bd2af4a3673a37361e3",
+    "hash": "41c6ba85480392eb1ad7f3000bbc9156796aecea2f783691431e5143ad4a6f62"
+  },
+  {
+    "id": 108,
+    "fecha": "2026-12-04T09:52:51.505Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s-c11",
+      "cambio": null,
+      "antes": {
+        "id": "s-c11",
+        "siguientes": [
+          "s-c12"
+        ],
+        "activo": true,
+        "nombre": "Alkimista Itsuaren Laborategia",
+        "tipo": "normal",
+        "x": 62.98,
+        "y": 68.01,
+        "lugar": "Alkimista Itsuaren Laborategia",
+        "estiloa": "padura",
+        "entrega": "s-e11"
+      },
+      "despues": {
+        "id": "s-c11",
+        "siguientes": [
+          "s-c12"
+        ],
+        "activo": true,
+        "nombre": "WordPress",
+        "tipo": "normal",
+        "x": 62.98,
+        "y": 68.01,
+        "lugar": "Alkimista Itsuaren Laborategia",
+        "estiloa": "padura",
+        "entrega": "s-e11",
+        "descripcion": "Bigarren aplikazio bat pila berean: WordPress IIS, PHP eta MySQLren gainean. (16. ariketa)"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "41c6ba85480392eb1ad7f3000bbc9156796aecea2f783691431e5143ad4a6f62",
+    "hash": "257e72a5a6f6ba74ab1ada767320733fc9cdb0035210d5be4dc6b7bbd45c9375"
+  },
+  {
+    "id": 109,
+    "fecha": "2026-12-04T09:52:51.508Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e12",
+      "cambio": null,
+      "antes": {
+        "id": "s-e12",
+        "fecha_limite": null,
+        "puntos_max": 10,
+        "activo": true,
+        "nombre": "12. gaia"
+      },
+      "despues": {
+        "id": "s-e12",
+        "fecha_limite": null,
+        "puntos_max": 10,
+        "activo": true,
+        "nombre": "Segurtasun-kopiak"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "257e72a5a6f6ba74ab1ada767320733fc9cdb0035210d5be4dc6b7bbd45c9375",
+    "hash": "ff36ea0055b76eae6770292f510593a6604355804e9fa69c2ae2e0aa0cd20e70"
+  },
+  {
+    "id": 110,
+    "fecha": "2026-12-04T09:52:51.513Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s-c12",
+      "cambio": null,
+      "antes": {
+        "id": "s-c12",
+        "siguientes": [
+          "s-c13"
+        ],
+        "activo": true,
+        "nombre": "Sorgindutako Gatzaga",
+        "tipo": "normal",
+        "x": 78.35,
+        "y": 77.05,
+        "lugar": "Sorgindutako Gatzaga",
+        "estiloa": "misterioa",
+        "entrega": "s-e12"
+      },
+      "despues": {
+        "id": "s-c12",
+        "siguientes": [
+          "s-c13"
+        ],
+        "activo": true,
+        "nombre": "Segurtasun-kopiak",
+        "tipo": "normal",
+        "x": 78.35,
+        "y": 77.05,
+        "lugar": "Sorgindutako Gatzaga",
+        "estiloa": "misterioa",
+        "entrega": "s-e12",
+        "descripcion": "Kopia bat ez da kopia berreskuratu arte: kopiak egin, programatu eta fitxategi bat berreskuratu. (18. ariketa)"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "ff36ea0055b76eae6770292f510593a6604355804e9fa69c2ae2e0aa0cd20e70",
+    "hash": "7dc16cf112ba44dc7740775d67b03b42107e2b17e56d8cad0b0e70cab3b8cbd2"
+  },
+  {
+    "id": 111,
+    "fecha": "2026-12-04T09:52:51.519Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s08",
+      "cambio": null,
+      "antes": {
+        "id": "s08",
+        "nombre": "FTP zerbitzaria",
+        "tipo": "normal",
+        "entrega": "s-e8",
+        "x": 49.52,
+        "y": 77.9,
+        "siguientes": [
+          "s09"
+        ],
+        "lugar": "Ipurdi-Argi Lezea",
+        "descripcion": "IIS erabiliz FTP zerbitzaria instalatu, gunea sortu eta bi bezerotatik probatu. (12. ariketa)"
+      },
+      "despues": {
+        "id": "s08",
+        "nombre": "FTP zerbitzaria",
+        "tipo": "normal",
+        "entrega": "s-e8",
+        "x": 49.52,
+        "y": 77.9,
+        "siguientes": [
+          "s09"
+        ],
+        "lugar": "Ipurdi-Argi Lezea",
+        "descripcion": "IIS erabiliz FTP zerbitzaria instalatu, gunea sortu eta bi bezerotatik probatu. (12. ariketa)",
+        "estiloa": "meatzea"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "7dc16cf112ba44dc7740775d67b03b42107e2b17e56d8cad0b0e70cab3b8cbd2",
+    "hash": "9373d96f58c603ea4812b6e6843709491c6131fd77e8a339c92cef985d99719d"
+  },
+  {
+    "id": 112,
+    "fecha": "2026-12-04T09:52:51.523Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s-c12",
+      "cambio": null,
+      "antes": {
+        "id": "s-c12",
+        "siguientes": [
+          "s-c13"
+        ],
+        "activo": true,
+        "nombre": "Segurtasun-kopiak",
+        "tipo": "normal",
+        "x": 78.35,
+        "y": 77.05,
+        "lugar": "Sorgindutako Gatzaga",
+        "estiloa": "misterioa",
+        "entrega": "s-e12",
+        "descripcion": "Kopia bat ez da kopia berreskuratu arte: kopiak egin, programatu eta fitxategi bat berreskuratu. (18. ariketa)"
+      },
+      "despues": {
+        "id": "s-c12",
+        "siguientes": [
+          "s-c15"
+        ],
+        "activo": true,
+        "nombre": "Segurtasun-kopiak",
+        "tipo": "normal",
+        "x": 78.35,
+        "y": 77.05,
+        "lugar": "Sorgindutako Gatzaga",
+        "estiloa": "misterioa",
+        "entrega": "s-e12",
+        "descripcion": "Kopia bat ez da kopia berreskuratu arte: kopiak egin, programatu eta fitxategi bat berreskuratu. (18. ariketa)"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "9373d96f58c603ea4812b6e6843709491c6131fd77e8a339c92cef985d99719d",
+    "hash": "3657ada5502f43de57b0a883e2f0ad1b94382c521a32ecab431cd78644b214a7"
+  },
+  {
+    "id": 113,
+    "fecha": "2026-12-04T09:52:51.528Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s-c13",
+      "cambio": null,
+      "antes": {
+        "id": "s-c13",
+        "siguientes": [
+          "s-c14"
+        ],
+        "activo": true,
+        "nombre": "Erro Sakonen Gunea",
+        "tipo": "normal",
+        "x": 73.09,
+        "y": 26.35,
+        "lugar": "Erro Sakonen Gunea",
+        "estiloa": "basoa",
+        "entrega": "s-e13"
+      },
+      "despues": {
+        "id": "s-c13",
+        "siguientes": [
+          "s-c14"
+        ],
+        "activo": false,
+        "nombre": "Erro Sakonen Gunea",
+        "tipo": "normal",
+        "x": 73.09,
+        "y": 26.35,
+        "lugar": "Erro Sakonen Gunea",
+        "estiloa": "basoa",
+        "entrega": "s-e13"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "3657ada5502f43de57b0a883e2f0ad1b94382c521a32ecab431cd78644b214a7",
+    "hash": "e6226f4565bc968b75ff85cb4a4fdb537191f4adce01cc3085cd51a57dcfbec4"
+  },
+  {
+    "id": 114,
+    "fecha": "2026-12-04T09:52:51.533Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "casillas",
+      "aventura": "sareak",
+      "id": "s-c14",
+      "cambio": null,
+      "antes": {
+        "id": "s-c14",
+        "siguientes": [
+          "s-c15"
+        ],
+        "activo": true,
+        "nombre": "Burdinazko Guda-Zelaia",
+        "tipo": "normal",
+        "x": 86.6,
+        "y": 50.48,
+        "lugar": "Burdinazko Guda-Zelaia",
+        "estiloa": "sumendia",
+        "entrega": "s-e14"
+      },
+      "despues": {
+        "id": "s-c14",
+        "siguientes": [
+          "s-c15"
+        ],
+        "activo": false,
+        "nombre": "Burdinazko Guda-Zelaia",
+        "tipo": "normal",
+        "x": 86.6,
+        "y": 50.48,
+        "lugar": "Burdinazko Guda-Zelaia",
+        "estiloa": "sumendia",
+        "entrega": "s-e14"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "e6226f4565bc968b75ff85cb4a4fdb537191f4adce01cc3085cd51a57dcfbec4",
+    "hash": "76af91f7370b701cd8a6e168dcd53f9d146954a8fa5eaed929007f491ad3ec5b"
+  },
+  {
+    "id": 115,
+    "fecha": "2026-12-04T09:52:51.538Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e13",
+      "cambio": null,
+      "antes": {
+        "id": "s-e13",
+        "fecha_limite": null,
+        "puntos_max": 10,
+        "activo": true,
+        "nombre": "13. gaia"
+      },
+      "despues": {
+        "id": "s-e13",
+        "fecha_limite": null,
+        "puntos_max": 10,
+        "activo": false,
+        "nombre": "13. gaia"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "76af91f7370b701cd8a6e168dcd53f9d146954a8fa5eaed929007f491ad3ec5b",
+    "hash": "434d33177cf3e554f2a221c2a2e684369eea29b29d064d53210ba3140126aac2"
+  },
+  {
+    "id": 116,
+    "fecha": "2026-12-04T09:52:51.542Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "entregas",
+      "aventura": "sareak",
+      "id": "s-e14",
+      "cambio": null,
+      "antes": {
+        "id": "s-e14",
+        "fecha_limite": null,
+        "puntos_max": 10,
+        "activo": true,
+        "nombre": "14. gaia"
+      },
+      "despues": {
+        "id": "s-e14",
+        "fecha_limite": null,
+        "puntos_max": 10,
+        "activo": false,
+        "nombre": "14. gaia"
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "434d33177cf3e554f2a221c2a2e684369eea29b29d064d53210ba3140126aac2",
+    "hash": "9823cbdff1ec36bbb085949231c0c63adf023baa3c5dd6a875c9909fe16917a9"
+  },
+  {
+    "id": 117,
+    "fecha": "2026-12-04T09:52:51.546Z",
+    "autor": "profesor",
+    "aventura": "sareak",
+    "grupo": null,
+    "miembro": null,
+    "tipo": "auditoria",
+    "datos": {
+      "coleccion": "mapa",
+      "aventura": "sareak",
+      "id": "sareak",
+      "cambio": "mapa",
+      "antes": {
+        "archivo": "img/mapa/sareak-20261104T122228.webp",
+        "ancho": 1672,
+        "alto": 941,
+        "dibujar_camino": false,
+        "cartelas_al_pulsar": true
+      },
+      "despues": {
+        "archivo": "img/mapa/sareak-20261104T122228.webp",
+        "ancho": 1672,
+        "alto": 941,
+        "dibujar_camino": false,
+        "cartelas_al_pulsar": false
+      }
+    },
+    "puntos": 0,
+    "visible_publico": false,
+    "referencia": null,
+    "hash_anterior": "9823cbdff1ec36bbb085949231c0c63adf023baa3c5dd6a875c9909fe16917a9",
+    "hash": "0b9aa5503077f8c631ca5db1eea2492113f8dfd0923c68b08bef53293b6214a1"
   }
 ]

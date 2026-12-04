@@ -2,55 +2,55 @@
   "entregas": [
     {
       "id": "s-e1",
-      "nombre": "1. gaia",
+      "nombre": "Direktorio aktiboa eta DNS",
       "fecha_limite": null,
       "puntos_max": 10
     },
     {
       "id": "s-e2",
-      "nombre": "2. gaia",
+      "nombre": "DHCP zerbitzua",
       "fecha_limite": null,
       "puntos_max": 10
     },
     {
       "id": "s-e3",
-      "nombre": "3. gaia",
+      "nombre": "SSH zerbitzua",
       "fecha_limite": null,
       "puntos_max": 10
     },
     {
       "id": "s-e4",
-      "nombre": "4. gaia",
+      "nombre": "VNC zerbitzua",
       "fecha_limite": null,
       "puntos_max": 10
     },
     {
       "id": "s-e5",
-      "nombre": "5. gaia",
+      "nombre": "Urruneko saio grafikoak",
       "fecha_limite": null,
       "puntos_max": 10
     },
     {
       "id": "s-e6",
-      "nombre": "6. gaia",
+      "nombre": "Baliabideak sarean partekatu",
       "fecha_limite": null,
       "puntos_max": 10
     },
     {
       "id": "s-e7",
-      "nombre": "7. gaia",
+      "nombre": "Proxy-cache zerbitzaria",
       "fecha_limite": null,
       "puntos_max": 10
     },
     {
       "id": "s-e8",
-      "nombre": "8. gaia",
+      "nombre": "FTP zerbitzaria",
       "fecha_limite": null,
       "puntos_max": 10
     },
     {
       "id": "s-e9",
-      "nombre": "9. gaia",
+      "nombre": "Web-zerbitzaria (IIS)",
       "fecha_limite": null,
       "puntos_max": 10
     },
@@ -59,34 +59,34 @@
       "fecha_limite": null,
       "puntos_max": 10,
       "activo": true,
-      "nombre": "10. gaia"
+      "nombre": "Moodle"
     },
     {
       "id": "s-e11",
       "fecha_limite": null,
       "puntos_max": 10,
       "activo": true,
-      "nombre": "11. gaia"
+      "nombre": "WordPress"
     },
     {
       "id": "s-e12",
       "fecha_limite": null,
       "puntos_max": 10,
       "activo": true,
-      "nombre": "12. gaia"
+      "nombre": "Segurtasun-kopiak"
     },
     {
       "id": "s-e13",
       "fecha_limite": null,
       "puntos_max": 10,
-      "activo": true,
+      "activo": false,
       "nombre": "13. gaia"
     },
     {
       "id": "s-e14",
       "fecha_limite": null,
       "puntos_max": 10,
-      "activo": true,
+      "activo": false,
       "nombre": "14. gaia"
     }
   ]

@@ -2,7 +2,7 @@
   "casillas": [
     {
       "id": "s01",
-      "nombre": "Jadezko Mendiak",
+      "nombre": "Direktorio aktiboa eta DNS",
       "tipo": "inicio",
       "entrega": "s-e1",
       "x": 8.37,
@@ -11,11 +11,12 @@
         "s02"
       ],
       "lugar": "Jadezko Mendiak",
-      "estiloa": "meatzea"
+      "estiloa": "meatzea",
+      "descripcion": "Windows Server 2016 zerbitzarian domeinu bat sortu: direktorio aktiboa (AD) eta DNS zerbitzua instalatu eta konfiguratu, eta bezeroak domeinura lotu. (3. ariketa)"
     },
     {
       "id": "s02",
-      "nombre": "Kuartzito Hiribildua",
+      "nombre": "DHCP zerbitzua",
       "tipo": "normal",
       "entrega": "s-e2",
       "x": 12.44,
@@ -24,11 +25,12 @@
         "s03"
       ],
       "lugar": "Kuartzito Hiribildua",
-      "estiloa": "hiria"
+      "estiloa": "hiria",
+      "descripcion": "Windows Server 2016 zerbitzarian DHCP zerbitzua instalatu eta konfiguratu: bezeroek IP helbidea zerbitzariari eskatzen diote. (5. ariketa)"
     },
     {
       "id": "s03",
-      "nombre": "Laguna Leorra",
+      "nombre": "SSH zerbitzua",
       "tipo": "normal",
       "entrega": "s-e3",
       "x": 18.24,
@@ -37,11 +39,12 @@
         "s04"
       ],
       "lugar": "Laguna Leorra",
-      "estiloa": "basamortua"
+      "estiloa": "basamortua",
+      "descripcion": "Windows zerbitzaria Ubuntutik gobernatu: OpenSSH zerbitzaria martxan jarri eta urrunetik konektatu. (6. ariketa)"
     },
     {
       "id": "s04",
-      "nombre": "Zuhaitz Distiratsu Suxurlatzaileak",
+      "nombre": "VNC zerbitzua",
       "tipo": "normal",
       "entrega": "s-e4",
       "x": 26.32,
@@ -50,11 +53,12 @@
         "s05"
       ],
       "lugar": "Zuhaitz Distiratsu Suxurlatzaileak",
-      "estiloa": "basoa"
+      "estiloa": "basoa",
+      "descripcion": "TightVNC zerbitzaria Windows Server-en konfiguratu eta Windows eta Ubuntu bezeroetatik konektatu. (7. ariketa)"
     },
     {
       "id": "s05",
-      "nombre": "Obsidianazko Basoak",
+      "nombre": "Urruneko saio grafikoak",
       "tipo": "normal",
       "entrega": "s-e5",
       "x": 34.21,
@@ -63,11 +67,12 @@
         "s06"
       ],
       "lugar": "Obsidianazko Basoak",
-      "estiloa": "sumendia"
+      "estiloa": "sumendia",
+      "descripcion": "Urruneko saioak eta urruneko mahaigaina konfiguratu: AnyDesk, Remmina eta urruneko mahaigaineko konexioa. (8. ariketa)"
     },
     {
       "id": "s06",
-      "nombre": "Zutabe Zuriak",
+      "nombre": "Baliabideak sarean partekatu",
       "tipo": "normal",
       "entrega": "s-e6",
       "x": 40.07,
@@ -76,11 +81,12 @@
         "s07"
       ],
       "lugar": "Zutabe Zuriak",
-      "estiloa": "hiria"
+      "estiloa": "hiria",
+      "descripcion": "Karpeta partekatuak, baimenak eta erabiltzaile bakoitzaren sare-unitatea. (9. ariketa)"
     },
     {
       "id": "s07",
-      "nombre": "Itzal Kutsatuen Harana",
+      "nombre": "Proxy-cache zerbitzaria",
       "tipo": "normal",
       "entrega": "s-e7",
       "x": 40.07,
@@ -89,11 +95,12 @@
         "s08"
       ],
       "lugar": "Itzal Kutsatuen Harana",
-      "estiloa": "padura"
+      "estiloa": "padura",
+      "descripcion": "Squid proxy-cache zerbitzariarekin Internet atzipena kontrolatu: baimendutako webguneen zerrenda. (11. ariketa)"
     },
     {
       "id": "s08",
-      "nombre": "Ipurdi-Argi Lezea",
+      "nombre": "FTP zerbitzaria",
       "tipo": "normal",
       "entrega": "s-e8",
       "x": 49.52,
@@ -101,11 +108,13 @@
       "siguientes": [
         "s09"
       ],
-      "lugar": "Ipurdi-Argi Lezea"
+      "lugar": "Ipurdi-Argi Lezea",
+      "descripcion": "IIS erabiliz FTP zerbitzaria instalatu, gunea sortu eta bi bezerotatik probatu. (12. ariketa)",
+      "estiloa": "meatzea"
     },
     {
       "id": "s09",
-      "nombre": "Kristal Gorrien Amildegia",
+      "nombre": "Web-zerbitzaria (IIS)",
       "tipo": "normal",
       "entrega": "s-e9",
       "x": 52.51,
@@ -114,11 +123,12 @@
         "s10"
       ],
       "lugar": "Kristal Gorrien Amildegia",
-      "estiloa": "sumendia"
+      "estiloa": "sumendia",
+      "descripcion": "Webguneak, izenak, orri nagusiak eta direktorio birtualak IISekin. (14. ariketa)"
     },
     {
       "id": "s10",
-      "nombre": "Hilerri Isila",
+      "nombre": "Moodle",
       "tipo": "normal",
       "x": 64.11,
       "y": 45.7,
@@ -127,7 +137,8 @@
       ],
       "lugar": "Hilerri Isila",
       "estiloa": "misterioa",
-      "entrega": "s-e10"
+      "entrega": "s-e10",
+      "descripcion": "Pila bat muntatu (IIS, PHP eta MySQL) eta Moodle martxan jarri. (15. ariketa)"
     },
     {
       "id": "s-c11",
@@ -135,34 +146,36 @@
         "s-c12"
       ],
       "activo": true,
-      "nombre": "Alkimista Itsuaren Laborategia",
+      "nombre": "WordPress",
       "tipo": "normal",
       "x": 62.98,
       "y": 68.01,
       "lugar": "Alkimista Itsuaren Laborategia",
       "estiloa": "padura",
-      "entrega": "s-e11"
+      "entrega": "s-e11",
+      "descripcion": "Bigarren aplikazio bat pila berean: WordPress IIS, PHP eta MySQLren gainean. (16. ariketa)"
     },
     {
       "id": "s-c12",
       "siguientes": [
-        "s-c13"
+        "s-c15"
       ],
       "activo": true,
-      "nombre": "Sorgindutako Gatzaga",
+      "nombre": "Segurtasun-kopiak",
       "tipo": "normal",
       "x": 78.35,
       "y": 77.05,
       "lugar": "Sorgindutako Gatzaga",
       "estiloa": "misterioa",
-      "entrega": "s-e12"
+      "entrega": "s-e12",
+      "descripcion": "Kopia bat ez da kopia berreskuratu arte: kopiak egin, programatu eta fitxategi bat berreskuratu. (18. ariketa)"
     },
     {
       "id": "s-c13",
       "siguientes": [
         "s-c14"
       ],
-      "activo": true,
+      "activo": false,
       "nombre": "Erro Sakonen Gunea",
       "tipo": "normal",
       "x": 73.09,
@@ -176,7 +189,7 @@
       "siguientes": [
         "s-c15"
       ],
-      "activo": true,
+      "activo": false,
       "nombre": "Burdinazko Guda-Zelaia",
       "tipo": "normal",
       "x": 86.6,

@@ -6,6 +6,6 @@
     "ancho": 1672,
     "alto": 941,
     "dibujar_camino": false,
-    "cartelas_al_pulsar": true
+    "cartelas_al_pulsar": false
   }
 }

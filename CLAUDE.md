@@ -163,6 +163,12 @@ Stack: HTML + CSS + JS puro, sin frameworks, sin build y sin dependencias. Códi
 - Panel: el desplegable **Klasea** solo sale si `config.clases` tiene clases (ahora está vacío).
 - `docs/EMOJIS.md`: lista de los emojis de la interfaz para sustituirlos por iconos.
 
+## Sareak con sus temas (04/12)
+- Temas sacados de `Actividad Sarekoak/` (apuntes, fuera de Git), en el orden de los ejercicios: 1 Direktorio aktiboa eta DNS (3_AS) · 2 DHCP · 3 SSH · 4 VNC · 5 Urruneko saio grafikoak · 6 Baliabideak sarean partekatu · 7 Proxy-cache · 8 FTP · 9 Web-zerbitzaria (IIS) · 10 Moodle · 11 WordPress · 12 Segurtasun-kopiak (18_AS) + meta. `nombre` = tema, `lugar` = sitio del mapa (sin cambiar), `descripcion` = resumen de la ficha. El ERANSKINA (pila IIS+PHP+MySQL) no es zona: es el apoyo del 16.
+- 12 temas para 14 lugares: `s-c13` y `s-c14` (y sus entregas `s-e13`, `s-e14`) están **archivados** y `s-c12` lleva a la meta; se recuperan desde el panel si hay más temas.
+- Cartelas siempre visibles (`cartelas_al_pulsar: false`) con la región de cada casilla, como en Zerbitzuak; `s08` (cueva) = `meatzea`. Todo se edita en Taulera eta mapa y en Entregak.
+- `docs/SAREAK_GALDERAK.md`: 5 preguntas tipo test por tema (60), sacadas de los apuntes, con la correcta marcada.
+
 ## Tests
 `node --test` (carpeta `tests/`). Los tests usan `tests/datos_prueba/publico` (ficticio), nunca `data/`.
 
